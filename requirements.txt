@@ -1,0 +1,6 @@
+# Core dependencies using only langchain (no crewai)
+langchain>=0.1.0,<0.2.0
+langchain-google-genai>=0.0.6,<0.1.0
+python-dotenv>=1.0.0,<2.0.0
+pydantic>=2.8.0,<3.0.0
+aiohttp>=3.10.0,<4.0.0

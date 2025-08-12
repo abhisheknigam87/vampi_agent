@@ -1,0 +1,1929 @@
+{
+  "discovery_summary": {
+    "total_endpoints": 12,
+    "discovery_timestamp": "2025-08-12T13:17:04.639653+00:00",
+    "target_application": "VAmPI",
+    "base_url": "http://localhost:5001",
+    "scan_duration": 461.3961410522461,
+    "success_rate": 100.0,
+    "discovery_duration": 461.3961410522461
+  },
+  "discovered_endpoints": [
+    {
+      "id": "EP000",
+      "path": "/createdb",
+      "methods": [
+        "GET"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:14:02.200861+00:00",
+      "basic_analysis": {
+        "endpoint_type": "administrative",
+        "business_function": "database_initialization",
+        "data_sensitivity": "critical",
+        "description": "This endpoint creates or populates the database. It should be highly protected."
+      },
+      "risk_assessment": {
+        "risk_level": "critical",
+        "risk_factors": [
+          "Unauthenticated access",
+          "Potential for data corruption",
+          "Database takeover"
+        ],
+        "vulnerability_types": [
+          "Unauthenticated access",
+          "Improper access control",
+          "Remote code execution (if database initialization involves code execution)"
+        ],
+        "attack_vectors": [
+          "Direct request to the endpoint",
+          "Bypassing authentication mechanisms",
+          "Exploiting vulnerabilities in database initialization scripts"
+        ],
+        "mitigation_suggestions": [
+          "Implement strong authentication and authorization",
+          "Restrict access to this endpoint to authorized administrators only",
+          "Audit database initialization process"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "API Key",
+        "session_management": "token_based",
+        "authorization_levels": [
+          "Administrator"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "none",
+        "injection_risks": [
+          "SQL Injection (if database initialization involves SQL)",
+          "Command Injection (if database initialization involves shell commands)",
+          "No input validation"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "JSON"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [],
+        "versions": [],
+        "common_patterns": [],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "Administrative"
+        ],
+        "versioning_strategy": "none",
+        "api_standards": [],
+        "resource_patterns": [],
+        "security_patterns": []
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP001",
+      "path": "/users/v1",
+      "methods": [
+        "GET"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:14:13.785943+00:00",
+      "basic_analysis": {
+        "endpoint_type": "user_management",
+        "business_function": "user_retrieval",
+        "data_sensitivity": "medium",
+        "description": "Retrieves a list of users."
+      },
+      "risk_assessment": {
+        "risk_level": "medium",
+        "risk_factors": [
+          "Data exposure",
+          "Lack of authentication",
+          "Potential for information disclosure"
+        ],
+        "vulnerability_types": [
+          "Information leakage",
+          "Authorization bypass",
+          "Data injection"
+        ],
+        "attack_vectors": [
+          "Direct request",
+          "Man-in-the-middle",
+          "Brute force"
+        ],
+        "mitigation_suggestions": [
+          "Implement authentication and authorization",
+          "Sanitize and validate input",
+          "Encrypt sensitive data in transit and at rest"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": false,
+        "authentication_type": "none",
+        "session_management": "stateless",
+        "authorization_levels": []
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "weak",
+        "injection_risks": [
+          "None"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "JSON"
+        ],
+        "data_exposure": "moderate",
+        "sensitive_data": [
+          "email",
+          "username"
+        ],
+        "error_handling": "secure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "Resource-based URLs",
+          "JSON data format"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "User Management"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "REST"
+        ],
+        "resource_patterns": [
+          "/users"
+        ],
+        "security_patterns": [
+          "None"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP002",
+      "path": "/users/v1/login",
+      "methods": [
+        "POST"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:14:25.904123+00:00",
+      "basic_analysis": {
+        "endpoint_type": "authentication",
+        "business_function": "user_login",
+        "data_sensitivity": "high",
+        "description": "Authenticates a user and establishes a session."
+      },
+      "risk_assessment": {
+        "risk_level": "high",
+        "risk_factors": [
+          "Authentication bypass",
+          "Credential stuffing",
+          "Brute force attacks"
+        ],
+        "vulnerability_types": [
+          "Broken Authentication",
+          "Injection",
+          "Insufficient Logging & Monitoring"
+        ],
+        "attack_vectors": [
+          "Malicious input",
+          "Network sniffing",
+          "Social engineering"
+        ],
+        "mitigation_suggestions": [
+          "Implement multi-factor authentication",
+          "Enforce strong password policies",
+          "Implement rate limiting"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "Username/Password",
+        "session_management": "token_based",
+        "authorization_levels": [
+          "User",
+          "Admin"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [
+          {
+            "name": "username",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "User's username"
+          },
+          {
+            "name": "password",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "User's password"
+          }
+        ],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "weak",
+        "injection_risks": [
+          "SQL Injection",
+          "NoSQL Injection",
+          "Command Injection"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "JSON",
+          "Error"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/users"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "CRUD operations",
+          "Authentication"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "User Management",
+          "Authentication"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "OAuth 2.0",
+          "OpenAPI"
+        ],
+        "resource_patterns": [
+          "/users/{user_id}",
+          "/login"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP003",
+      "path": "/users/v1/register",
+      "methods": [
+        "POST"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:14:37.172673+00:00",
+      "basic_analysis": {
+        "endpoint_type": "user_management",
+        "business_function": "user_registration",
+        "data_sensitivity": "high",
+        "description": "Registers a new user account."
+      },
+      "risk_assessment": {
+        "risk_level": "high",
+        "risk_factors": [
+          "Missing input validation",
+          "Sensitive data handling",
+          "Potential for account creation abuse"
+        ],
+        "vulnerability_types": [
+          "Improper Input Validation",
+          "Mass Assignment",
+          "Denial of Service"
+        ],
+        "attack_vectors": [
+          "Malicious registration requests",
+          "Brute-force attacks",
+          "Data injection"
+        ],
+        "mitigation_suggestions": [
+          "Implement strong input validation",
+          "Rate limiting",
+          "Account verification"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": "false",
+        "authentication_type": "none",
+        "session_management": "stateless",
+        "authorization_levels": []
+      },
+      "parameter_analysis": {
+        "body_parameters": [
+          {
+            "name": "username",
+            "type": "string",
+            "required": "true",
+            "validation": "string",
+            "description": "User's username"
+          },
+          {
+            "name": "password",
+            "type": "string",
+            "required": "true",
+            "validation": "string",
+            "description": "User's password"
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "required": "true",
+            "validation": "email",
+            "description": "User's email address"
+          }
+        ],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "weak",
+        "injection_risks": [
+          "SQL Injection",
+          "Command Injection",
+          "LDAP Injection"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "JSON"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/users"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "CRUD operations",
+          "Resource-based endpoints"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "User Management"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "REST",
+          "JSON API"
+        ],
+        "resource_patterns": [
+          "/users/{id}"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP004",
+      "path": "/me",
+      "methods": [
+        "GET"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:14:47.610474+00:00",
+      "basic_analysis": {
+        "endpoint_type": "user_management",
+        "business_function": "user_profile_retrieval",
+        "data_sensitivity": "high",
+        "description": "Retrieves the current user's profile information."
+      },
+      "risk_assessment": {
+        "risk_level": "medium",
+        "risk_factors": [
+          "Lack of authorization",
+          "Potential for information disclosure if authorization is bypassed"
+        ],
+        "vulnerability_types": [
+          "Broken Authentication",
+          "Information Disclosure"
+        ],
+        "attack_vectors": [
+          "Bypassing authentication",
+          "Exploiting authorization flaws"
+        ],
+        "mitigation_suggestions": [
+          "Implement robust authentication and authorization mechanisms",
+          "Ensure proper token validation",
+          "Regularly audit access controls"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "Token-based authentication",
+        "session_management": "token_based",
+        "authorization_levels": [
+          "User"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "N/A",
+        "injection_risks": []
+      },
+      "response_analysis": {
+        "response_types": [
+          "application/problem+json"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "secure",
+        "rate_limiting": "unknown"
+      },
+      "api_structure_analysis": {
+        "base_paths": [],
+        "versions": [],
+        "common_patterns": [],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "User Management"
+        ],
+        "versioning_strategy": "unknown",
+        "api_standards": [],
+        "resource_patterns": [
+          "/me"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP005",
+      "path": "/users/v1/{username}/email",
+      "methods": [
+        "PUT"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:14:58.667304+00:00",
+      "basic_analysis": {
+        "endpoint_type": "user_management",
+        "business_function": "update_user_email",
+        "data_sensitivity": "high",
+        "description": "Updates the email address of a user identified by username."
+      },
+      "risk_assessment": {
+        "risk_level": "high",
+        "risk_factors": [
+          "Unauthorized access to email update",
+          "Potential for account takeover",
+          "Data breach if not properly secured"
+        ],
+        "vulnerability_types": [
+          "Broken Authentication",
+          "Insufficient Authorization",
+          "Mass Assignment"
+        ],
+        "attack_vectors": [
+          "Brute-force username enumeration",
+          "Exploitation of authorization flaws",
+          "Parameter tampering"
+        ],
+        "mitigation_suggestions": [
+          "Implement strong authentication mechanisms",
+          "Enforce proper authorization checks",
+          "Validate and sanitize input data"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "OAuth 2.0",
+        "session_management": "token_based",
+        "authorization_levels": [
+          "User",
+          "Admin"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [
+          {
+            "name": "username",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "Username of the user whose email is to be updated."
+          }
+        ],
+        "query_parameters": [],
+        "input_validation": "moderate",
+        "injection_risks": [
+          "Path Traversal",
+          "Command Injection"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "application/json",
+          "application/problem+json"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "secure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/users"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "Resource-based URLs",
+          "Standard HTTP methods"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "User Management"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "REST",
+          "JSON API"
+        ],
+        "resource_patterns": [
+          "/users/{username}"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP006",
+      "path": "/books/v1/{book_title}",
+      "methods": [
+        "GET"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:15:09.564434+00:00",
+      "basic_analysis": {
+        "endpoint_type": "book_management",
+        "business_function": "book_search",
+        "data_sensitivity": "medium",
+        "description": "Retrieves book details based on the provided title."
+      },
+      "risk_assessment": {
+        "risk_level": "medium",
+        "risk_factors": [
+          "Missing authentication",
+          "Path traversal if book_title is not properly sanitized",
+          "Information disclosure if error handling is verbose"
+        ],
+        "vulnerability_types": [
+          "Authentication bypass",
+          "Path traversal",
+          "Information disclosure"
+        ],
+        "attack_vectors": [
+          "Direct request to endpoint without authentication",
+          "Manipulating book_title to access unauthorized files",
+          "Exploiting verbose error messages"
+        ],
+        "mitigation_suggestions": [
+          "Implement authentication and authorization",
+          "Sanitize and validate book_title input",
+          "Implement proper error handling and logging"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "none",
+        "session_management": "token_based",
+        "authorization_levels": []
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [
+          {
+            "name": "book_title",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "Title of the book to retrieve"
+          }
+        ],
+        "query_parameters": [],
+        "input_validation": "weak",
+        "injection_risks": [
+          "Path Traversal",
+          "Command Injection (if book_title is used in system commands)",
+          "Cross-Site Scripting (XSS) if book_title is reflected in the response"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "application/problem+json"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/books"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "Resource-based routing"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "Book Management"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "REST"
+        ],
+        "resource_patterns": [
+          "/books/{book_title}"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP007",
+      "path": "/users/v1/{username}",
+      "methods": [
+        "GET"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:15:20.693127+00:00",
+      "basic_analysis": {
+        "endpoint_type": "user_management",
+        "business_function": "user_profile_retrieval",
+        "data_sensitivity": "medium",
+        "description": "Retrieves user profile information based on username."
+      },
+      "risk_assessment": {
+        "risk_level": "medium",
+        "risk_factors": [
+          "Potential for information disclosure if not properly secured",
+          "Username enumeration if error messages are not generic",
+          "Lack of authentication could lead to unauthorized access"
+        ],
+        "vulnerability_types": [
+          "Information Disclosure",
+          "Username Enumeration",
+          "Broken Authentication"
+        ],
+        "attack_vectors": [
+          "Direct request to endpoint",
+          "Brute-force username enumeration",
+          "Bypassing authentication mechanisms"
+        ],
+        "mitigation_suggestions": [
+          "Implement authentication and authorization",
+          "Use generic error messages to prevent username enumeration",
+          "Implement input validation and sanitization"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "API Key",
+        "session_management": "token_based",
+        "authorization_levels": [
+          "User",
+          "Admin"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [
+          {
+            "name": "username",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "Username of the user to retrieve."
+          }
+        ],
+        "query_parameters": [],
+        "input_validation": "weak",
+        "injection_risks": [
+          "Path Traversal",
+          "Command Injection"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "JSON"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/users/v1"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "RESTful resource access",
+          "JSON data format"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "User Management"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "REST",
+          "JSON API"
+        ],
+        "resource_patterns": [
+          "/users/{username}"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP008",
+      "path": "/users/v1/{username}",
+      "methods": [
+        "DELETE"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:15:31.441061+00:00",
+      "basic_analysis": {
+        "endpoint_type": "user_management",
+        "business_function": "user_deletion",
+        "data_sensitivity": "high",
+        "description": "Deletes a user account based on the provided username."
+      },
+      "risk_assessment": {
+        "risk_level": "high",
+        "risk_factors": [
+          "Unauthorized access leading to account deletion",
+          "Improper input validation leading to account manipulation",
+          "Lack of proper authorization checks"
+        ],
+        "vulnerability_types": [
+          "Broken Authentication",
+          "Improper Authorization",
+          "Injection"
+        ],
+        "attack_vectors": [
+          "Brute-force username enumeration",
+          "Exploiting weak authentication mechanisms",
+          "Parameter manipulation"
+        ],
+        "mitigation_suggestions": [
+          "Implement strong authentication mechanisms (e.g., multi-factor authentication)",
+          "Enforce strict authorization checks to verify user permissions",
+          "Implement robust input validation to prevent injection attacks"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "Token-based authentication",
+        "session_management": "token_based",
+        "authorization_levels": [
+          "User",
+          "Admin"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [
+          {
+            "name": "username",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "Username of the user to be deleted."
+          }
+        ],
+        "query_parameters": [],
+        "input_validation": "weak",
+        "injection_risks": [
+          "Path Traversal",
+          "Command Injection"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "application/problem+json"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "secure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/users/v1"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "RESTful resource access",
+          "Error responses using problem+json"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "User Management"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "REST",
+          "HTTP"
+        ],
+        "resource_patterns": [
+          "/users/{username}"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP009",
+      "path": "/",
+      "methods": [
+        "GET"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:15:41.655482+00:00",
+      "basic_analysis": {
+        "endpoint_type": "general_information",
+        "business_function": "api_information",
+        "data_sensitivity": "low",
+        "description": "Provides general information about the API."
+      },
+      "risk_assessment": {
+        "risk_level": "low",
+        "risk_factors": [
+          "Lack of authentication",
+          "Information disclosure",
+          "Vulnerable API"
+        ],
+        "vulnerability_types": [
+          "Information Disclosure",
+          "API Misconfiguration"
+        ],
+        "attack_vectors": [
+          "Direct Request",
+          "Reconnaissance"
+        ],
+        "mitigation_suggestions": [
+          "Implement authentication and authorization",
+          "Review and harden API configuration",
+          "Implement rate limiting"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": false,
+        "authentication_type": "none",
+        "session_management": "stateless",
+        "authorization_levels": []
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "none",
+        "injection_risks": []
+      },
+      "response_analysis": {
+        "response_types": [
+          "JSON"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "none",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/"
+        ],
+        "versions": [],
+        "common_patterns": [],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "Information"
+        ],
+        "versioning_strategy": "none",
+        "api_standards": [],
+        "resource_patterns": [],
+        "security_patterns": []
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP010",
+      "path": "/books/v1",
+      "methods": [
+        "GET"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:15:53.735364+00:00",
+      "basic_analysis": {
+        "endpoint_type": "book_management",
+        "business_function": "book_search",
+        "data_sensitivity": "medium",
+        "description": "Retrieves a list of books."
+      },
+      "risk_assessment": {
+        "risk_level": "medium",
+        "risk_factors": [
+          "Data exposure",
+          "Lack of input validation",
+          "Authorization issues"
+        ],
+        "vulnerability_types": [
+          "Information Disclosure",
+          "Authorization Bypass",
+          "Injection"
+        ],
+        "attack_vectors": [
+          "Parameter tampering",
+          "Unauthorized access",
+          "Data exfiltration"
+        ],
+        "mitigation_suggestions": [
+          "Implement proper authorization checks",
+          "Sanitize and validate input parameters",
+          "Implement rate limiting"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": false,
+        "authentication_type": "none",
+        "session_management": "stateless",
+        "authorization_levels": []
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "weak",
+        "injection_risks": [
+          "None"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "JSON"
+        ],
+        "data_exposure": "moderate",
+        "sensitive_data": [
+          "book_title",
+          "user"
+        ],
+        "error_handling": "secure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/books"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "Resource-based endpoints"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "Book Management"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [],
+        "resource_patterns": [
+          "/books/{book_id}"
+        ],
+        "security_patterns": []
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP011",
+      "path": "/books/v1",
+      "methods": [
+        "POST"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:16:05.120874+00:00",
+      "basic_analysis": {
+        "endpoint_type": "book_management",
+        "business_function": "book_creation",
+        "data_sensitivity": "medium",
+        "description": "Endpoint for creating a new book record."
+      },
+      "risk_assessment": {
+        "risk_level": "high",
+        "risk_factors": [
+          "Missing authentication",
+          "Potential for unauthorized data creation",
+          "Lack of input validation"
+        ],
+        "vulnerability_types": [
+          "Missing Authentication",
+          "Unauthorized Access",
+          "Data Injection"
+        ],
+        "attack_vectors": [
+          "Direct API calls without authentication",
+          "Bypassing security controls",
+          "Malicious data injection"
+        ],
+        "mitigation_suggestions": [
+          "Implement robust authentication and authorization mechanisms",
+          "Enforce strict input validation and sanitization",
+          "Implement rate limiting to prevent abuse"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "API Key",
+        "session_management": "token_based",
+        "authorization_levels": [
+          "Admin",
+          "User"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "Title of the book"
+          },
+          {
+            "name": "author",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "Author of the book"
+          },
+          {
+            "name": "isbn",
+            "type": "string",
+            "required": true,
+            "validation": "string",
+            "description": "ISBN of the book"
+          }
+        ],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "weak",
+        "injection_risks": [
+          "SQL Injection",
+          "NoSQL Injection",
+          "Command Injection"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "application/json",
+          "application/problem+json"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/books"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "CRUD operations",
+          "Resource-based endpoints"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "Book Management"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "REST",
+          "JSON API"
+        ],
+        "resource_patterns": [
+          "/books/{bookId}"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP012",
+      "path": "/users/v1/_debug",
+      "methods": [
+        "GET"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:16:17.689194+00:00",
+      "basic_analysis": {
+        "endpoint_type": "user_management",
+        "business_function": "debug_user_retrieval",
+        "data_sensitivity": "high",
+        "description": "Retrieves all user data, including sensitive information, for debugging purposes."
+      },
+      "risk_assessment": {
+        "risk_level": "critical",
+        "risk_factors": [
+          "Exposure of sensitive user data",
+          "Lack of authentication",
+          "Debug endpoint in production"
+        ],
+        "vulnerability_types": [
+          "Information Disclosure",
+          "Privilege Escalation",
+          "Broken Authentication"
+        ],
+        "attack_vectors": [
+          "Direct request to endpoint",
+          "Insider threat",
+          "Unauthorized access"
+        ],
+        "mitigation_suggestions": [
+          "Remove debug endpoint from production",
+          "Implement strong authentication and authorization",
+          "Encrypt sensitive data at rest and in transit"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": false,
+        "authentication_type": "none",
+        "session_management": "stateless",
+        "authorization_levels": []
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "none",
+        "injection_risks": []
+      },
+      "response_analysis": {
+        "response_types": [
+          "JSON"
+        ],
+        "data_exposure": "extensive",
+        "sensitive_data": [
+          "usernames",
+          "passwords",
+          "emails",
+          "admin status"
+        ],
+        "error_handling": "secure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/users/v1"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "Resource-based URLs"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "User Management",
+          "Debug"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [],
+        "resource_patterns": [
+          "/users/{version}/{resource}"
+        ],
+        "security_patterns": []
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP013",
+      "path": "/users/v1/_debug",
+      "methods": [
+        "DELETE"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:16:28.143620+00:00",
+      "basic_analysis": {
+        "endpoint_type": "user_management",
+        "business_function": "debug_endpoint",
+        "data_sensitivity": "high",
+        "description": "Debug endpoint for user management, likely used for administrative purposes. Requires authentication."
+      },
+      "risk_assessment": {
+        "risk_level": "critical",
+        "risk_factors": [
+          "Debug endpoint exposed",
+          "Lack of authentication leads to unauthorized access",
+          "Potential for data manipulation or deletion"
+        ],
+        "vulnerability_types": [
+          "Unauthorized Access",
+          "Data Manipulation",
+          "Information Disclosure"
+        ],
+        "attack_vectors": [
+          "Direct request to endpoint",
+          "Exploitation of misconfigured authentication",
+          "Privilege escalation"
+        ],
+        "mitigation_suggestions": [
+          "Implement strong authentication and authorization",
+          "Restrict access to debug endpoints to authorized personnel only",
+          "Remove or disable debug endpoints in production environments"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "none",
+        "session_management": "token_based",
+        "authorization_levels": [
+          "admin"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [],
+        "input_validation": "none",
+        "injection_risks": []
+      },
+      "response_analysis": {
+        "response_types": [
+          "application/problem+json"
+        ],
+        "data_exposure": "minimal",
+        "sensitive_data": [],
+        "error_handling": "secure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/users/v1"
+        ],
+        "versions": [
+          "v1"
+        ],
+        "common_patterns": [
+          "RESTful API",
+          "Error responses using problem+json"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "user_management",
+          "debug"
+        ],
+        "versioning_strategy": "path_based",
+        "api_standards": [
+          "REST",
+          "HTTP"
+        ],
+        "resource_patterns": [
+          "/users/{user_id}"
+        ],
+        "security_patterns": [
+          "Authentication",
+          "Authorization"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP014",
+      "path": "/console",
+      "methods": [
+        "POST"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:16:40.340691+00:00",
+      "basic_analysis": {
+        "endpoint_type": "debug",
+        "business_function": "interactive_console",
+        "data_sensitivity": "high",
+        "description": "Provides an interactive Python console for debugging purposes."
+      },
+      "risk_assessment": {
+        "risk_level": "critical",
+        "risk_factors": [
+          "code_execution",
+          "information_disclosure",
+          "privilege_escalation"
+        ],
+        "vulnerability_types": [
+          "remote_code_execution",
+          "command_injection",
+          "insufficient_authentication"
+        ],
+        "attack_vectors": [
+          "malicious_input",
+          "brute_force",
+          "social_engineering"
+        ],
+        "mitigation_suggestions": [
+          "disable_in_production",
+          "strong_authentication",
+          "input_validation"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "pin_based",
+        "session_management": "stateful",
+        "authorization_levels": [
+          "administrator"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [
+          {
+            "name": "__debugger__",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Debugger flag"
+          },
+          {
+            "name": "cmd",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Command to execute"
+          },
+          {
+            "name": "f",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Resource file"
+          }
+        ],
+        "input_validation": "weak",
+        "injection_risks": [
+          "remote_code_execution",
+          "command_injection"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "html"
+        ],
+        "data_exposure": "extensive",
+        "sensitive_data": [
+          "source_code",
+          "application_state",
+          "secret_key"
+        ],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/"
+        ],
+        "versions": [],
+        "common_patterns": [
+          "resource_access",
+          "console_interaction"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "debug"
+        ],
+        "versioning_strategy": "none",
+        "api_standards": [],
+        "resource_patterns": [
+          "console"
+        ],
+        "security_patterns": [
+          "authentication"
+        ]
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP015",
+      "path": "/console",
+      "methods": [
+        "PUT"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:16:51.885139+00:00",
+      "basic_analysis": {
+        "endpoint_type": "debugging",
+        "business_function": "interactive_console",
+        "data_sensitivity": "critical",
+        "description": "Provides an interactive Python console for debugging purposes. Requires a PIN for access."
+      },
+      "risk_assessment": {
+        "risk_level": "critical",
+        "risk_factors": [
+          "Remote code execution",
+          "Information disclosure",
+          "Privilege escalation"
+        ],
+        "vulnerability_types": [
+          "Code injection",
+          "Authentication bypass",
+          "Information leakage"
+        ],
+        "attack_vectors": [
+          "Network access",
+          "Man-in-the-middle",
+          "Brute-force PIN attack"
+        ],
+        "mitigation_suggestions": [
+          "Disable the console in production environments",
+          "Implement strong authentication and authorization",
+          "Rate limit PIN attempts",
+          "Use a strong, randomly generated PIN",
+          "Ensure the PIN is not exposed in logs or configuration files"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "PIN-based authentication",
+        "session_management": "stateful",
+        "authorization_levels": [
+          "Administrator"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [
+          {
+            "name": "__debugger__",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Debugger flag"
+          },
+          {
+            "name": "cmd",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Command to execute"
+          },
+          {
+            "name": "f",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Resource file"
+          }
+        ],
+        "input_validation": "weak",
+        "injection_risks": [
+          "Code injection",
+          "Command injection"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "HTML"
+        ],
+        "data_exposure": "extensive",
+        "sensitive_data": [
+          "Debugging information",
+          "Potential application secrets",
+          "PIN prompt"
+        ],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/"
+        ],
+        "versions": [],
+        "common_patterns": [
+          "Debugging endpoints",
+          "Resource retrieval"
+        ],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "Debugging",
+          "Development"
+        ],
+        "versioning_strategy": "none",
+        "api_standards": [],
+        "resource_patterns": [
+          "?__debugger__=yes&amp;cmd=resource&amp;f=style.css",
+          "?__debugger__=yes&amp;cmd=resource&amp;f=console.png",
+          "?__debugger__=yes&amp;cmd=resource&amp;f=debugger.js"
+        ],
+        "security_patterns": []
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    },
+    {
+      "id": "EP016",
+      "path": "/console",
+      "methods": [
+        "DELETE"
+      ],
+      "discovery_method": "llm_consolidated_analysis",
+      "discovery_timestamp": "2025-08-12T13:17:04.634691+00:00",
+      "basic_analysis": {
+        "endpoint_type": "debugging",
+        "business_function": "interactive_console",
+        "data_sensitivity": "high",
+        "description": "Provides an interactive console for debugging purposes. Potentially allows arbitrary code execution."
+      },
+      "risk_assessment": {
+        "risk_level": "critical",
+        "risk_factors": [
+          "arbitrary_code_execution",
+          "information_disclosure",
+          "unauthenticated_access_potential"
+        ],
+        "vulnerability_types": [
+          "remote_code_execution",
+          "insufficient_authentication",
+          "cross_site_scripting"
+        ],
+        "attack_vectors": [
+          "malicious_input_to_console",
+          "brute_force_pin",
+          "session_hijacking"
+        ],
+        "mitigation_suggestions": [
+          "remove_console_endpoint_in_production",
+          "implement_strong_authentication",
+          "restrict_access_to_console_to_authorized_users_only"
+        ]
+      },
+      "authentication_analysis": {
+        "authentication_required": true,
+        "authentication_type": "pin_based",
+        "session_management": "stateful",
+        "authorization_levels": [
+          "administrator"
+        ]
+      },
+      "parameter_analysis": {
+        "body_parameters": [],
+        "path_parameters": [],
+        "query_parameters": [
+          {
+            "name": "__debugger__",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Debugger flag"
+          },
+          {
+            "name": "cmd",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Command to execute"
+          },
+          {
+            "name": "f",
+            "type": "string",
+            "required": false,
+            "validation": null,
+            "description": "Resource file"
+          }
+        ],
+        "input_validation": "weak",
+        "injection_risks": [
+          "command_injection",
+          "cross_site_scripting"
+        ]
+      },
+      "response_analysis": {
+        "response_types": [
+          "html"
+        ],
+        "data_exposure": "extensive",
+        "sensitive_data": [
+          "secret_key",
+          "pin"
+        ],
+        "error_handling": "insecure",
+        "rate_limiting": "none"
+      },
+      "api_structure_analysis": {
+        "base_paths": [
+          "/"
+        ],
+        "versions": [],
+        "common_patterns": [],
+        "architecture_type": "RESTful_API",
+        "endpoint_categories": [
+          "debugging"
+        ],
+        "versioning_strategy": "none",
+        "api_standards": [],
+        "resource_patterns": [],
+        "security_patterns": []
+      },
+      "llm_analysis_metadata": {
+        "analysis_method": "enhanced_consolidated_analysis",
+        "llm_calls_made": 1,
+        "analysis_types_included": [
+          "basic_analysis",
+          "risk_assessment",
+          "authentication_analysis",
+          "parameter_analysis",
+          "response_analysis",
+          "api_structure_analysis"
+        ],
+        "efficiency": "1_llm_call_equals_6_analysis_types"
+      }
+    }
+  ],
+  "authentication_mechanisms": [],
+  "api_structure": {
+    "base_paths": [
+      "/users",
+      "/createdb",
+      "/",
+      "/books",
+      "/me",
+      "/console"
+    ],
+    "versions": [
+      "v1"
+    ],
+    "common_patterns": [
+      "versioned_apis",
+      "trailing_slashes"
+    ],
+    "architecture_type": "Unknown",
+    "documentation_urls": []
+  },
+  "scan_results": [],
+  "discovery_methods": [
+    "http_scanning",
+    "llm_analysis",
+    "pattern_recognition"
+  ],
+  "error": null
+}

@@ -1,0 +1,88 @@
+API Discovery Results - 20250812_131704
+==================================================
+
+Total Unique Endpoint Paths: 12
+Total Unique Endpoint-Method Combinations: 17
+Discovery Time: 2025-08-12T13:17:04.639653+00:00
+Target Application: VAmPI
+Base URL: http://localhost:5001
+Scan Duration: 461.40 seconds
+Success Rate: 100.0%
+
+🏗️ API Structure:
+--------------------
+Base Paths: /users, /createdb, /, /books, /me, /console
+Versions: v1
+Common Patterns: versioned_apis, trailing_slashes
+Architecture: Unknown
+
+Discovered Endpoints (Unique Path-Method Combinations):
+--------------------------------------------------
+• /createdb (GET)
+  Risk Level: critical
+  Auth Required: True
+
+• /users/v1 (GET)
+  Risk Level: medium
+  Auth Required: False
+
+• /users/v1/login (POST)
+  Risk Level: high
+  Auth Required: True
+
+• /users/v1/register (POST)
+  Risk Level: high
+  Auth Required: false
+
+• /me (GET)
+  Risk Level: medium
+  Auth Required: True
+
+• /users/v1/{username}/email (PUT)
+  Risk Level: high
+  Auth Required: True
+
+• /books/v1/{book_title} (GET)
+  Risk Level: medium
+  Auth Required: True
+
+• /users/v1/{username} (GET)
+  Risk Level: medium
+  Auth Required: True
+
+• /users/v1/{username} (DELETE)
+  Risk Level: high
+  Auth Required: True
+
+• / (GET)
+  Risk Level: low
+  Auth Required: False
+
+• /books/v1 (GET)
+  Risk Level: medium
+  Auth Required: False
+
+• /books/v1 (POST)
+  Risk Level: high
+  Auth Required: True
+
+• /users/v1/_debug (GET)
+  Risk Level: critical
+  Auth Required: False
+
+• /users/v1/_debug (DELETE)
+  Risk Level: critical
+  Auth Required: True
+
+• /console (POST)
+  Risk Level: critical
+  Auth Required: True
+
+• /console (PUT)
+  Risk Level: critical
+  Auth Required: True
+
+• /console (DELETE)
+  Risk Level: critical
+  Auth Required: True
+
