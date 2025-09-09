@@ -4,3 +4,10 @@ langchain-google-genai>=0.0.6,<0.1.0
 python-dotenv>=1.0.0,<2.0.0
 pydantic>=2.8.0,<3.0.0
 aiohttp>=3.10.0,<4.0.0
+
+# PART B: Security Testing Dependencies
+PyJWT>=2.8.0,<1.0.0      # For JWT token analysis
+sqlparse>=0.4.4,<1.0.0    # For SQL injection testing
+
+# LLM Enhancement Dependencies
+google-generativeai>=0.3.0,<1.0.0  # For Gemini API integration

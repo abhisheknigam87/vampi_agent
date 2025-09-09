@@ -1,0 +1,864 @@
+{
+  "workflow_summary": {
+    "platform": "VAmPI Integrated Security Platform",
+    "workflow_start": "2025-08-26T16:22:40.147126+00:00",
+    "workflow_end": "2025-08-26T16:25:11.520349+00:00",
+    "workflow_status": "running",
+    "total_endpoints_discovered": 17,
+    "vulnerabilities_found": 15,
+    "overall_security_posture": "High"
+  },
+  "discovery_phase": {
+    "phase_name": "API Discovery (PART A)",
+    "discovery_methods": [
+      "http_scanning",
+      "llm_analysis",
+      "pattern_recognition"
+    ],
+    "discovery_summary": {
+      "total_endpoints": 12,
+      "discovery_timestamp": "2025-08-26T16:22:40.147126+00:00",
+      "target_application": "VAmPI",
+      "base_url": "http://localhost:5001",
+      "scan_duration": 455.740345954895,
+      "success_rate": 100.0,
+      "discovery_duration": 455.74034786224365
+    },
+    "api_structure": {
+      "base_paths": [],
+      "versions": [],
+      "common_patterns": [],
+      "architecture_type": null,
+      "documentation_urls": []
+    },
+    "endpoints_discovered": [
+      {
+        "id": "EP000",
+        "path": "/users/v1/register",
+        "methods": [
+          "POST"
+        ],
+        "risk_level": "high",
+        "authentication_required": "False"
+      },
+      {
+        "id": "EP001",
+        "path": "/users/v1/_debug",
+        "methods": [
+          "GET"
+        ],
+        "risk_level": "critical",
+        "authentication_required": "False"
+      },
+      {
+        "id": "EP002",
+        "path": "/users/v1/_debug",
+        "methods": [
+          "DELETE"
+        ],
+        "risk_level": "critical",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP003",
+        "path": "/books/v1",
+        "methods": [
+          "GET"
+        ],
+        "risk_level": "low",
+        "authentication_required": "False"
+      },
+      {
+        "id": "EP004",
+        "path": "/books/v1",
+        "methods": [
+          "POST"
+        ],
+        "risk_level": "medium",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP005",
+        "path": "/openapi.yaml",
+        "methods": [
+          "GET"
+        ],
+        "risk_level": "low",
+        "authentication_required": "False"
+      },
+      {
+        "id": "EP006",
+        "path": "/users/v1/login",
+        "methods": [
+          "POST"
+        ],
+        "risk_level": "high",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP007",
+        "path": "/",
+        "methods": [
+          "GET"
+        ],
+        "risk_level": "low",
+        "authentication_required": "False"
+      },
+      {
+        "id": "EP008",
+        "path": "/users/v1/{username}",
+        "methods": [
+          "GET"
+        ],
+        "risk_level": "medium",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP009",
+        "path": "/users/v1/{username}",
+        "methods": [
+          "DELETE"
+        ],
+        "risk_level": "high",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP010",
+        "path": "/me",
+        "methods": [
+          "GET"
+        ],
+        "risk_level": "medium",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP011",
+        "path": "/users/v1",
+        "methods": [
+          "GET"
+        ],
+        "risk_level": "medium",
+        "authentication_required": "False"
+      },
+      {
+        "id": "EP012",
+        "path": "/books/v1/{book_title}",
+        "methods": [
+          "GET"
+        ],
+        "risk_level": "medium",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP013",
+        "path": "/console",
+        "methods": [
+          "POST"
+        ],
+        "risk_level": "critical",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP014",
+        "path": "/console",
+        "methods": [
+          "PUT"
+        ],
+        "risk_level": "critical",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP015",
+        "path": "/console",
+        "methods": [
+          "DELETE"
+        ],
+        "risk_level": "critical",
+        "authentication_required": "True"
+      },
+      {
+        "id": "EP016",
+        "path": "/users/v1/{username}/email",
+        "methods": [
+          "PUT"
+        ],
+        "risk_level": "high",
+        "authentication_required": "True"
+      }
+    ]
+  },
+  "security_testing_phase": {
+    "phase_name": "Security Testing (PART B)",
+    "testing_agent": "Security Testing Specialist Agent",
+    "owasp_coverage": [
+      "API1_broken_object_authorization",
+      "API2_broken_authentication",
+      "API3_excessive_data_exposure",
+      "API4_lack_of_resources_rate_limiting",
+      "API5_broken_function_level_authorization",
+      "API6_mass_assignment",
+      "API7_security_misconfiguration",
+      "API8_injection",
+      "API9_improper_assets_management",
+      "API10_insufficient_logging_monitoring"
+    ],
+    "security_assessment": {
+      "target": "VAmPI",
+      "assessment_date": "2025-08-26T16:25:11.518148+00:00",
+      "total_endpoints_tested": 17,
+      "vulnerabilities_found": 15,
+      "overall_risk_score": "High",
+      "compliance_status": "Non-Compliant",
+      "llm_enhancement": {
+        "enabled": true,
+        "average_confidence": 0.8,
+        "features": [
+          "Comprehensive vulnerability analysis",
+          "Single LLM call per endpoint - ACHIEVED",
+          "Multi-vulnerability detection per call",
+          "Efficient LLM usage (1 call/endpoint) - IMPLEMENTED"
+        ],
+        "llm_efficiency": {
+          "total_endpoints": 17,
+          "total_llm_calls": 17,
+          "llm_calls_per_endpoint": 1,
+          "vulnerability_types_per_call": 4,
+          "http_tests_per_llm_call": "All tests consolidated",
+          "efficiency_achieved": true
+        }
+      },
+      "rate_limiting": {
+        "http_rate_limit": "10.0 req/s",
+        "llm_rate_limit": "0.167 req/s (10 req/min)",
+        "llm_burst_size": 2,
+        "llm_daily_limit": "200 requests/day (Gemini API limit)"
+      }
+    },
+    "vulnerabilities": [
+      {
+        "id": "LLM_VULN_001",
+        "title": "LLM-Detected Mass Assignment in /users/v1/register",
+        "owasp_category": "API6:2019 - Mass Assignment",
+        "endpoint": "/users/v1/register",
+        "severity": "Medium",
+        "cvss_score": 5.3,
+        "description": "The API allows mass assignment of sensitive parameters like admin role and access level during user registration",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/register",
+          "evidence": "Injected parameters admin true role admin is_admin true privileges all access_level root bypass_auth true",
+          "proof_of_concept": "Send a POST request to usersv1register with username password and injected admin role or access level parameters",
+          "llm_analysis": "The API is vulnerable to mass assignment and has issues with input validation for authentication parameters. SQL injection attempts were unsuccessful due to missing username parameter. Further investigation is needed to assess the full extent of the mass assignment vulnerability."
+        },
+        "impact": "An attacker can potentially escalate their privileges to admin during registration",
+        "remediation": "Implement strict input validation and only allow specific parameters to be set during registration",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_002",
+        "title": "LLM-Detected Data Exposure in /users/v1/_debug",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/users/v1/_debug",
+        "severity": "High",
+        "cvss_score": 7.5,
+        "description": "The endpoint exposes sensitive user data including email and password",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/_debug",
+          "evidence": "The response body contains user objects with email and password fields",
+          "proof_of_concept": "Send a GET request to /users/v1/_debug and observe the response",
+          "llm_analysis": "The endpoint is vulnerable to data exposure and authentication bypass. Immediate remediation is required."
+        },
+        "impact": "Unauthorized access to user credentials",
+        "remediation": "Restrict access to the debug endpoint and remove sensitive data from the response",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_003",
+        "title": "LLM-Detected Improper Assets in /users/v1/_debug",
+        "owasp_category": "API9:2019 - Improper Assets Management",
+        "endpoint": "/users/v1/_debug",
+        "severity": "High",
+        "cvss_score": 9.0,
+        "description": "Debug endpoint is exposed in production. This endpoint should not be available in a production environment as it can expose sensitive information or allow unintended actions.",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/_debug",
+          "evidence": "Endpoint /users/v1/_debug is accessible via DELETE method.",
+          "proof_of_concept": "Send a DELETE request to /users/v1/_debug and observe the response.",
+          "llm_analysis": "The presence of a debug endpoint in production is a critical vulnerability that needs immediate attention. Remove or disable the endpoint and implement proper access controls."
+        },
+        "impact": "Exposure of sensitive information, potential for unauthorized actions, and system compromise.",
+        "remediation": "Remove or disable the debug endpoint in production environments. Implement proper access controls and authentication mechanisms to restrict access to sensitive endpoints.",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_004",
+        "title": "LLM-Detected Broken Authentication in /books/v1",
+        "owasp_category": "API2:2019 - Broken User Authentication",
+        "endpoint": "/books/v1",
+        "severity": "High",
+        "cvss_score": 9.0,
+        "description": "The API endpoint is vulnerable to authentication bypass. Multiple test cases with weak or missing credentials successfully accessed the resource.",
+        "proof_of_concept": {
+          "request": "Endpoint: /books/v1",
+          "evidence": "Successful access with username admin and password admin, username admin and empty password, empty username and password test, and SQL injection attempts in username and password fields.",
+          "proof_of_concept": "Send a GET request to /books/v1 with username admin and password admin. The API returns the book list, indicating successful authentication bypass.",
+          "llm_analysis": "The API endpoint /books/v1 is highly vulnerable to authentication bypass. Immediate remediation is required to secure the API and protect sensitive data."
+        },
+        "impact": "Unauthorized users can access sensitive book data, potentially leading to data breaches or manipulation.",
+        "remediation": "Implement strong authentication mechanisms, such as multi-factor authentication, and validate user credentials against a secure database. Sanitize user inputs to prevent SQL injection.",
+        "llm_confidence": 0.95,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_005",
+        "title": "LLM-Detected Sql Injection in /books/v1",
+        "owasp_category": "API8:2019 - Injection",
+        "endpoint": "/books/v1",
+        "severity": "High",
+        "cvss_score": 9.0,
+        "description": "The application is potentially vulnerable to SQL injection via multiple POST parameters. While authentication is required, successful injection could lead to data breach or manipulation.",
+        "proof_of_concept": {
+          "request": "Endpoint: /books/v1",
+          "evidence": "SQL injection payloads in isbn, password, author, name, email, content, id, title, user_id, username and data parameters resulted in 401 Unauthorized responses, indicating potential SQL processing before authentication.",
+          "proof_of_concept": "Send a POST request to /books/v1 with a SQL injection payload in the isbn parameter such as ' OR 1=1--. If the application processes the SQL before authentication, it is vulnerable.",
+          "llm_analysis": "The endpoint is potentially vulnerable to SQL injection and mass assignment. Authentication is required, but the application appears to process SQL and mass assignment parameters before authentication. Further investigation is needed to confirm the vulnerabilities and assess the impact. Weak authentication attempts failed, but further testing is recommended."
+        },
+        "impact": "Successful SQL injection could allow an attacker to read, modify, or delete sensitive data, potentially leading to complete system compromise.",
+        "remediation": "Implement parameterized queries or use an ORM to prevent SQL injection. Validate and sanitize all user inputs before using them in SQL queries. Enforce least privilege principles for database access.",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_006",
+        "title": "LLM-Detected Data Exposure in /openapi.yaml",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/openapi.yaml",
+        "severity": "Low",
+        "cvss_score": 3.0,
+        "description": "The API exposes sensitive information in the OpenAPI specification including potential tokens secrets and internal function names",
+        "proof_of_concept": {
+          "request": "Endpoint: /openapi.yaml",
+          "evidence": "The OpenAPI specification contains the string bearerFormat JWT and x-bearerInfoFunc models.user_model.User.decode_auth_token",
+          "proof_of_concept": "Retrieve the openapi.yaml file and examine the contents for sensitive information",
+          "llm_analysis": "The API has significant vulnerabilities related to authentication and data exposure. Immediate remediation is required to prevent unauthorized access and data breaches"
+        },
+        "impact": "Information leakage could lead to unauthorized access or compromise of the system",
+        "remediation": "Review and redact sensitive information from the OpenAPI specification",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_007",
+        "title": "LLM-Detected Mass Assignment in /users/v1/login",
+        "owasp_category": "API6:2019 - Mass Assignment",
+        "endpoint": "/users/v1/login",
+        "severity": "Medium",
+        "cvss_score": 5.3,
+        "description": "The API is vulnerable to mass assignment allowing unauthorized modification of user roles",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/login",
+          "evidence": "Injected admin role parameters resulted in a 200 response indicating potential for privilege escalation",
+          "proof_of_concept": "Send a POST request to /users/v1/login with username password and injected admin role parameters",
+          "llm_analysis": "The API is vulnerable to mass assignment and broken authentication. Input validation and error handling need improvement"
+        },
+        "impact": "An attacker could escalate their privileges to admin",
+        "remediation": "Implement strict input validation and define explicit data transfer objects",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_008",
+        "title": "LLM-Detected Broken Authentication in /",
+        "owasp_category": "API2:2019 - Broken User Authentication",
+        "endpoint": "/",
+        "severity": "High",
+        "cvss_score": 9.8,
+        "description": "The API is vulnerable to authentication bypass. It returns the same response regardless of the username and password provided, including empty or null values.",
+        "proof_of_concept": {
+          "request": "Endpoint: /",
+          "evidence": "The API returns a 200 OK response with the same content for various invalid username and password combinations, including empty strings and SQL injection attempts.",
+          "proof_of_concept": "Send a GET request to the endpoint with an empty username and password. The API should return an error or require valid credentials, but it returns a successful response.",
+          "llm_analysis": "The API has a critical authentication vulnerability that allows unauthorized access. Immediate remediation is required."
+        },
+        "impact": "An attacker can bypass authentication and access the API without valid credentials, potentially gaining unauthorized access to sensitive data or functionality.",
+        "remediation": "Implement proper authentication mechanisms that validate username and password combinations against a secure user database. Ensure that the API returns appropriate error responses for invalid credentials.",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_009",
+        "title": "LLM-Detected Broken Authentication in /users/v1/{username}",
+        "owasp_category": "API2:2019 - Broken User Authentication",
+        "endpoint": "/users/v1/{username}",
+        "severity": "Medium",
+        "cvss_score": 5.0,
+        "description": "The API endpoint returns a generic User not found message even when provided with invalid credentials. This could allow an attacker to enumerate valid usernames.",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/{username}",
+          "evidence": "Multiple authentication attempts with invalid credentials resulted in a consistent User not found response.",
+          "proof_of_concept": "Send a GET request to /users/v1/{username} with various usernames and passwords. Observe that all invalid attempts return the same User not found message.",
+          "llm_analysis": "The API endpoint is vulnerable to username enumeration due to the generic error message returned for invalid authentication attempts. Implement proper authentication and authorization mechanisms and return a more generic error message for authentication failures."
+        },
+        "impact": "An attacker can use this information to enumerate valid usernames, which can then be used in further attacks such as password guessing or brute force.",
+        "remediation": "Implement proper authentication and authorization mechanisms. Return a more generic error message for authentication failures to prevent username enumeration.",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_010",
+        "title": "LLM-Detected Data Exposure in /me",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/me",
+        "severity": "Low",
+        "cvss_score": 3.0,
+        "description": "The endpoint response headers contain the word token which could indicate sensitive information exposure",
+        "proof_of_concept": {
+          "request": "Endpoint: /me",
+          "evidence": "The response headers contain the word token",
+          "proof_of_concept": "Inspect the response headers for the /me endpoint",
+          "llm_analysis": "The endpoint requires authentication but the response headers contain the word token which could indicate sensitive information exposure"
+        },
+        "impact": "Potential exposure of sensitive information",
+        "remediation": "Review and remove any unnecessary sensitive information from response headers",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_011",
+        "title": "LLM-Detected Data Exposure in /users/v1",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/users/v1",
+        "severity": "Medium",
+        "cvss_score": 5.3,
+        "description": "The API endpoint exposes user email addresses which could be used for malicious purposes",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1",
+          "evidence": "The API response contains email addresses in the user objects",
+          "proof_of_concept": "Send a GET request to /users/v1 and observe the email addresses in the response",
+          "llm_analysis": "The API endpoint is vulnerable to data exposure and authentication bypass requiring immediate remediation"
+        },
+        "impact": "Exposure of sensitive user information such as email addresses",
+        "remediation": "Filter sensitive data from API responses or implement proper access controls",
+        "llm_confidence": 0.8,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_012",
+        "title": "LLM-Detected Data Exposure in /books/v1/{book_title}",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/books/v1/{book_title}",
+        "severity": "Low",
+        "cvss_score": 3.0,
+        "description": "The endpoint returns a 401 Unauthorized error that includes the word token in the response text which could aid an attacker in identifying authentication mechanisms",
+        "proof_of_concept": {
+          "request": "Endpoint: /books/v1/{book_title}",
+          "evidence": "The response text contains the word token",
+          "proof_of_concept": "Send a GET request to the endpoint without authorization and observe the response",
+          "llm_analysis": "The endpoint requires authentication and does not appear to be vulnerable to SQL injection mass assignment or authentication bypass. There is a low severity data exposure issue due to the presence of the word token in the unauthorized response. No improper assets management issues were found."
+        },
+        "impact": "Information leakage about authentication mechanisms",
+        "remediation": "Remove sensitive keywords from error messages",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_013",
+        "title": "LLM-Detected Mass Assignment in /console",
+        "owasp_category": "API6:2019 - Mass Assignment",
+        "endpoint": "/console",
+        "severity": "Medium",
+        "cvss_score": 5.3,
+        "description": "The application is vulnerable to mass assignment. Attackers can modify sensitive attributes like admin status or roles by injecting unexpected parameters.",
+        "proof_of_concept": {
+          "request": "Endpoint: /console",
+          "evidence": "Injected parameters admin true role admin is_admin true privileges all access_level root bypass_auth true were accepted.",
+          "proof_of_concept": "Send a POST request to the console endpoint with injected parameters like admin true or role admin.",
+          "llm_analysis": "The endpoint is vulnerable to mass assignment. Input validation and explicit data transfer objects are needed."
+        },
+        "impact": "Privilege escalation leading to unauthorized access and control over the application.",
+        "remediation": "Implement strict input validation and define explicit data transfer objects to prevent unintended attribute modification.",
+        "llm_confidence": 0.8,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_014",
+        "title": "LLM-Detected Mass Assignment in /console",
+        "owasp_category": "API6:2019 - Mass Assignment",
+        "endpoint": "/console",
+        "severity": "High",
+        "cvss_score": 8.8,
+        "description": "The API is vulnerable to mass assignment allowing modification of sensitive attributes",
+        "proof_of_concept": {
+          "request": "Endpoint: /console",
+          "evidence": "Injected admin role and access level parameters were accepted",
+          "proof_of_concept": "PUT request to console endpoint with admin true and role admin parameters",
+          "llm_analysis": "The endpoint is vulnerable to mass assignment attacks allowing unauthorized modification of user roles and privileges"
+        },
+        "impact": "Privilege escalation leading to unauthorized access and control",
+        "remediation": "Implement strict input validation and attribute whitelisting",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_015",
+        "title": "LLM-Detected Broken Authentication in /console",
+        "owasp_category": "API2:2019 - Broken User Authentication",
+        "endpoint": "/console",
+        "severity": "High",
+        "cvss_score": 9.0,
+        "description": "Endpoint is accessible without authentication",
+        "proof_of_concept": {
+          "request": "Endpoint: /console",
+          "evidence": "Endpoint accessible is false",
+          "proof_of_concept": "Attempt to access /console DELETE without authentication",
+          "llm_analysis": "Endpoint is accessible without authentication which is a critical vulnerability"
+        },
+        "impact": "Unauthorized access to administrative console",
+        "remediation": "Implement proper authentication and authorization checks",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      }
+    ],
+    "compliance_mapping": {
+      "owasp_api_top_10": {
+        "API1_broken_object_authorization": "UNTESTED",
+        "API2_broken_authentication": "FAIL",
+        "API3_excessive_data_exposure": "FAIL",
+        "API4_lack_of_resources_rate_limiting": "UNTESTED",
+        "API5_broken_function_level_authorization": "UNTESTED",
+        "API6_mass_assignment": "FAIL",
+        "API7_security_misconfiguration": "UNTESTED",
+        "API8_injection": "FAIL",
+        "API9_improper_assets_management": "FAIL",
+        "API10_insufficient_logging_monitoring": "UNTESTED"
+      }
+    }
+  },
+  "executive_summary": {
+    "overall_assessment": "Security assessment revealed 15 vulnerabilities across 17 endpoints. Overall risk level: High. Urgent remediation required to address multiple security gaps.",
+    "key_findings": [
+      "7 high/critical vulnerabilities requiring immediate attention",
+      "5 medium-risk vulnerabilities needing prompt remediation",
+      "3 low-risk issues for future consideration",
+      "Critical: LLM-Detected Data Exposure in /users/v1/_debug in /users/v1/_debug",
+      "Critical: LLM-Detected Improper Assets in /users/v1/_debug in /users/v1/_debug",
+      "Critical: LLM-Detected Broken Authentication in /books/v1 in /books/v1"
+    ],
+    "risk_assessment": {
+      "risk_level": "High",
+      "risk_description": "Found 15 vulnerabilities across 3 severity levels",
+      "business_impact": "High - Significant business risk",
+      "remediation_priority": "Urgent - 72 hours",
+      "severity_breakdown": {
+        "Medium": 5,
+        "High": 7,
+        "Low": 3
+      }
+    },
+    "recommendations": [
+      "Implement immediate remediation for all high and critical vulnerabilities",
+      "Establish regular security testing schedule (monthly recommended)",
+      "Review and update security policies based on findings",
+      "Strengthen authentication mechanisms and implement multi-factor authentication",
+      "Implement data filtering and access controls to prevent sensitive data exposure",
+      "Implement strict input validation and parameter whitelisting",
+      "Use parameterized queries and implement comprehensive input validation",
+      "Achieve OWASP API Top 10 compliance through systematic vulnerability remediation",
+      "Establish security training program for development teams"
+    ]
+  },
+  "technical_details": {
+    "discovery_methodology": "Comprehensive API endpoint discovery using multiple strategies",
+    "security_testing_methodology": "OWASP API Top 10 compliance testing with proof-of-concept generation",
+    "testing_coverage": "Tested 17 endpoints across 10 OWASP categories",
+    "vulnerability_details": [
+      {
+        "id": "LLM_VULN_001",
+        "title": "LLM-Detected Mass Assignment in /users/v1/register",
+        "owasp_category": "API6:2019 - Mass Assignment",
+        "endpoint": "/users/v1/register",
+        "severity": "Medium",
+        "cvss_score": 5.3,
+        "description": "The API allows mass assignment of sensitive parameters like admin role and access level during user registration",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/register",
+          "evidence": "Injected parameters admin true role admin is_admin true privileges all access_level root bypass_auth true",
+          "proof_of_concept": "Send a POST request to usersv1register with username password and injected admin role or access level parameters",
+          "llm_analysis": "The API is vulnerable to mass assignment and has issues with input validation for authentication parameters. SQL injection attempts were unsuccessful due to missing username parameter. Further investigation is needed to assess the full extent of the mass assignment vulnerability."
+        },
+        "impact": "An attacker can potentially escalate their privileges to admin during registration",
+        "remediation": "Implement strict input validation and only allow specific parameters to be set during registration",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_002",
+        "title": "LLM-Detected Data Exposure in /users/v1/_debug",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/users/v1/_debug",
+        "severity": "High",
+        "cvss_score": 7.5,
+        "description": "The endpoint exposes sensitive user data including email and password",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/_debug",
+          "evidence": "The response body contains user objects with email and password fields",
+          "proof_of_concept": "Send a GET request to /users/v1/_debug and observe the response",
+          "llm_analysis": "The endpoint is vulnerable to data exposure and authentication bypass. Immediate remediation is required."
+        },
+        "impact": "Unauthorized access to user credentials",
+        "remediation": "Restrict access to the debug endpoint and remove sensitive data from the response",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_003",
+        "title": "LLM-Detected Improper Assets in /users/v1/_debug",
+        "owasp_category": "API9:2019 - Improper Assets Management",
+        "endpoint": "/users/v1/_debug",
+        "severity": "High",
+        "cvss_score": 9.0,
+        "description": "Debug endpoint is exposed in production. This endpoint should not be available in a production environment as it can expose sensitive information or allow unintended actions.",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/_debug",
+          "evidence": "Endpoint /users/v1/_debug is accessible via DELETE method.",
+          "proof_of_concept": "Send a DELETE request to /users/v1/_debug and observe the response.",
+          "llm_analysis": "The presence of a debug endpoint in production is a critical vulnerability that needs immediate attention. Remove or disable the endpoint and implement proper access controls."
+        },
+        "impact": "Exposure of sensitive information, potential for unauthorized actions, and system compromise.",
+        "remediation": "Remove or disable the debug endpoint in production environments. Implement proper access controls and authentication mechanisms to restrict access to sensitive endpoints.",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_004",
+        "title": "LLM-Detected Broken Authentication in /books/v1",
+        "owasp_category": "API2:2019 - Broken User Authentication",
+        "endpoint": "/books/v1",
+        "severity": "High",
+        "cvss_score": 9.0,
+        "description": "The API endpoint is vulnerable to authentication bypass. Multiple test cases with weak or missing credentials successfully accessed the resource.",
+        "proof_of_concept": {
+          "request": "Endpoint: /books/v1",
+          "evidence": "Successful access with username admin and password admin, username admin and empty password, empty username and password test, and SQL injection attempts in username and password fields.",
+          "proof_of_concept": "Send a GET request to /books/v1 with username admin and password admin. The API returns the book list, indicating successful authentication bypass.",
+          "llm_analysis": "The API endpoint /books/v1 is highly vulnerable to authentication bypass. Immediate remediation is required to secure the API and protect sensitive data."
+        },
+        "impact": "Unauthorized users can access sensitive book data, potentially leading to data breaches or manipulation.",
+        "remediation": "Implement strong authentication mechanisms, such as multi-factor authentication, and validate user credentials against a secure database. Sanitize user inputs to prevent SQL injection.",
+        "llm_confidence": 0.95,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_005",
+        "title": "LLM-Detected Sql Injection in /books/v1",
+        "owasp_category": "API8:2019 - Injection",
+        "endpoint": "/books/v1",
+        "severity": "High",
+        "cvss_score": 9.0,
+        "description": "The application is potentially vulnerable to SQL injection via multiple POST parameters. While authentication is required, successful injection could lead to data breach or manipulation.",
+        "proof_of_concept": {
+          "request": "Endpoint: /books/v1",
+          "evidence": "SQL injection payloads in isbn, password, author, name, email, content, id, title, user_id, username and data parameters resulted in 401 Unauthorized responses, indicating potential SQL processing before authentication.",
+          "proof_of_concept": "Send a POST request to /books/v1 with a SQL injection payload in the isbn parameter such as ' OR 1=1--. If the application processes the SQL before authentication, it is vulnerable.",
+          "llm_analysis": "The endpoint is potentially vulnerable to SQL injection and mass assignment. Authentication is required, but the application appears to process SQL and mass assignment parameters before authentication. Further investigation is needed to confirm the vulnerabilities and assess the impact. Weak authentication attempts failed, but further testing is recommended."
+        },
+        "impact": "Successful SQL injection could allow an attacker to read, modify, or delete sensitive data, potentially leading to complete system compromise.",
+        "remediation": "Implement parameterized queries or use an ORM to prevent SQL injection. Validate and sanitize all user inputs before using them in SQL queries. Enforce least privilege principles for database access.",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_006",
+        "title": "LLM-Detected Data Exposure in /openapi.yaml",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/openapi.yaml",
+        "severity": "Low",
+        "cvss_score": 3.0,
+        "description": "The API exposes sensitive information in the OpenAPI specification including potential tokens secrets and internal function names",
+        "proof_of_concept": {
+          "request": "Endpoint: /openapi.yaml",
+          "evidence": "The OpenAPI specification contains the string bearerFormat JWT and x-bearerInfoFunc models.user_model.User.decode_auth_token",
+          "proof_of_concept": "Retrieve the openapi.yaml file and examine the contents for sensitive information",
+          "llm_analysis": "The API has significant vulnerabilities related to authentication and data exposure. Immediate remediation is required to prevent unauthorized access and data breaches"
+        },
+        "impact": "Information leakage could lead to unauthorized access or compromise of the system",
+        "remediation": "Review and redact sensitive information from the OpenAPI specification",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_007",
+        "title": "LLM-Detected Mass Assignment in /users/v1/login",
+        "owasp_category": "API6:2019 - Mass Assignment",
+        "endpoint": "/users/v1/login",
+        "severity": "Medium",
+        "cvss_score": 5.3,
+        "description": "The API is vulnerable to mass assignment allowing unauthorized modification of user roles",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/login",
+          "evidence": "Injected admin role parameters resulted in a 200 response indicating potential for privilege escalation",
+          "proof_of_concept": "Send a POST request to /users/v1/login with username password and injected admin role parameters",
+          "llm_analysis": "The API is vulnerable to mass assignment and broken authentication. Input validation and error handling need improvement"
+        },
+        "impact": "An attacker could escalate their privileges to admin",
+        "remediation": "Implement strict input validation and define explicit data transfer objects",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_008",
+        "title": "LLM-Detected Broken Authentication in /",
+        "owasp_category": "API2:2019 - Broken User Authentication",
+        "endpoint": "/",
+        "severity": "High",
+        "cvss_score": 9.8,
+        "description": "The API is vulnerable to authentication bypass. It returns the same response regardless of the username and password provided, including empty or null values.",
+        "proof_of_concept": {
+          "request": "Endpoint: /",
+          "evidence": "The API returns a 200 OK response with the same content for various invalid username and password combinations, including empty strings and SQL injection attempts.",
+          "proof_of_concept": "Send a GET request to the endpoint with an empty username and password. The API should return an error or require valid credentials, but it returns a successful response.",
+          "llm_analysis": "The API has a critical authentication vulnerability that allows unauthorized access. Immediate remediation is required."
+        },
+        "impact": "An attacker can bypass authentication and access the API without valid credentials, potentially gaining unauthorized access to sensitive data or functionality.",
+        "remediation": "Implement proper authentication mechanisms that validate username and password combinations against a secure user database. Ensure that the API returns appropriate error responses for invalid credentials.",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_009",
+        "title": "LLM-Detected Broken Authentication in /users/v1/{username}",
+        "owasp_category": "API2:2019 - Broken User Authentication",
+        "endpoint": "/users/v1/{username}",
+        "severity": "Medium",
+        "cvss_score": 5.0,
+        "description": "The API endpoint returns a generic User not found message even when provided with invalid credentials. This could allow an attacker to enumerate valid usernames.",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1/{username}",
+          "evidence": "Multiple authentication attempts with invalid credentials resulted in a consistent User not found response.",
+          "proof_of_concept": "Send a GET request to /users/v1/{username} with various usernames and passwords. Observe that all invalid attempts return the same User not found message.",
+          "llm_analysis": "The API endpoint is vulnerable to username enumeration due to the generic error message returned for invalid authentication attempts. Implement proper authentication and authorization mechanisms and return a more generic error message for authentication failures."
+        },
+        "impact": "An attacker can use this information to enumerate valid usernames, which can then be used in further attacks such as password guessing or brute force.",
+        "remediation": "Implement proper authentication and authorization mechanisms. Return a more generic error message for authentication failures to prevent username enumeration.",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_010",
+        "title": "LLM-Detected Data Exposure in /me",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/me",
+        "severity": "Low",
+        "cvss_score": 3.0,
+        "description": "The endpoint response headers contain the word token which could indicate sensitive information exposure",
+        "proof_of_concept": {
+          "request": "Endpoint: /me",
+          "evidence": "The response headers contain the word token",
+          "proof_of_concept": "Inspect the response headers for the /me endpoint",
+          "llm_analysis": "The endpoint requires authentication but the response headers contain the word token which could indicate sensitive information exposure"
+        },
+        "impact": "Potential exposure of sensitive information",
+        "remediation": "Review and remove any unnecessary sensitive information from response headers",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_011",
+        "title": "LLM-Detected Data Exposure in /users/v1",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/users/v1",
+        "severity": "Medium",
+        "cvss_score": 5.3,
+        "description": "The API endpoint exposes user email addresses which could be used for malicious purposes",
+        "proof_of_concept": {
+          "request": "Endpoint: /users/v1",
+          "evidence": "The API response contains email addresses in the user objects",
+          "proof_of_concept": "Send a GET request to /users/v1 and observe the email addresses in the response",
+          "llm_analysis": "The API endpoint is vulnerable to data exposure and authentication bypass requiring immediate remediation"
+        },
+        "impact": "Exposure of sensitive user information such as email addresses",
+        "remediation": "Filter sensitive data from API responses or implement proper access controls",
+        "llm_confidence": 0.8,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_012",
+        "title": "LLM-Detected Data Exposure in /books/v1/{book_title}",
+        "owasp_category": "API3:2019 - Excessive Data Exposure",
+        "endpoint": "/books/v1/{book_title}",
+        "severity": "Low",
+        "cvss_score": 3.0,
+        "description": "The endpoint returns a 401 Unauthorized error that includes the word token in the response text which could aid an attacker in identifying authentication mechanisms",
+        "proof_of_concept": {
+          "request": "Endpoint: /books/v1/{book_title}",
+          "evidence": "The response text contains the word token",
+          "proof_of_concept": "Send a GET request to the endpoint without authorization and observe the response",
+          "llm_analysis": "The endpoint requires authentication and does not appear to be vulnerable to SQL injection mass assignment or authentication bypass. There is a low severity data exposure issue due to the presence of the word token in the unauthorized response. No improper assets management issues were found."
+        },
+        "impact": "Information leakage about authentication mechanisms",
+        "remediation": "Remove sensitive keywords from error messages",
+        "llm_confidence": 0.7,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_013",
+        "title": "LLM-Detected Mass Assignment in /console",
+        "owasp_category": "API6:2019 - Mass Assignment",
+        "endpoint": "/console",
+        "severity": "Medium",
+        "cvss_score": 5.3,
+        "description": "The application is vulnerable to mass assignment. Attackers can modify sensitive attributes like admin status or roles by injecting unexpected parameters.",
+        "proof_of_concept": {
+          "request": "Endpoint: /console",
+          "evidence": "Injected parameters admin true role admin is_admin true privileges all access_level root bypass_auth true were accepted.",
+          "proof_of_concept": "Send a POST request to the console endpoint with injected parameters like admin true or role admin.",
+          "llm_analysis": "The endpoint is vulnerable to mass assignment. Input validation and explicit data transfer objects are needed."
+        },
+        "impact": "Privilege escalation leading to unauthorized access and control over the application.",
+        "remediation": "Implement strict input validation and define explicit data transfer objects to prevent unintended attribute modification.",
+        "llm_confidence": 0.8,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_014",
+        "title": "LLM-Detected Mass Assignment in /console",
+        "owasp_category": "API6:2019 - Mass Assignment",
+        "endpoint": "/console",
+        "severity": "High",
+        "cvss_score": 8.8,
+        "description": "The API is vulnerable to mass assignment allowing modification of sensitive attributes",
+        "proof_of_concept": {
+          "request": "Endpoint: /console",
+          "evidence": "Injected admin role and access level parameters were accepted",
+          "proof_of_concept": "PUT request to console endpoint with admin true and role admin parameters",
+          "llm_analysis": "The endpoint is vulnerable to mass assignment attacks allowing unauthorized modification of user roles and privileges"
+        },
+        "impact": "Privilege escalation leading to unauthorized access and control",
+        "remediation": "Implement strict input validation and attribute whitelisting",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      },
+      {
+        "id": "LLM_VULN_015",
+        "title": "LLM-Detected Broken Authentication in /console",
+        "owasp_category": "API2:2019 - Broken User Authentication",
+        "endpoint": "/console",
+        "severity": "High",
+        "cvss_score": 9.0,
+        "description": "Endpoint is accessible without authentication",
+        "proof_of_concept": {
+          "request": "Endpoint: /console",
+          "evidence": "Endpoint accessible is false",
+          "proof_of_concept": "Attempt to access /console DELETE without authentication",
+          "llm_analysis": "Endpoint is accessible without authentication which is a critical vulnerability"
+        },
+        "impact": "Unauthorized access to administrative console",
+        "remediation": "Implement proper authentication and authorization checks",
+        "llm_confidence": 0.9,
+        "llm_analysis": "Comprehensive LLM analysis of all test results"
+      }
+    ]
+  }
+}
